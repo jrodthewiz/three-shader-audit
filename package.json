@@ -1,0 +1,16 @@
+{
+  "name": "three-shader-audit",
+  "version": "0.1.0",
+  "description": "Compare Three.js shader programs, detect duplicate GLSL and trace material changes.",
+  "type": "module",
+  "exports": "./index.js",
+  "files": [
+    "index.js"
+  ],
+  "scripts": {
+    "test": "node --test test.js"
+  },
+  "peerDependencies": {
+    "three": "0.180.0"
+  }
+}

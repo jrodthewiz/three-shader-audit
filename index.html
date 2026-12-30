@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shader Audit · Three.js studies</title>
+    <meta
+      name="description"
+      content="Compare Three.js shader programs, detect duplicate GLSL and trace material changes."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body style="--accent: #8b4d23; --ground: #e7dbce">
+    <header>
+      <svg
+        width="32"
+        height="32"
+        fill="none"
+        viewBox="0 0 32 32"
+        aria-hidden="true"
+      >
+        <path
+          d="M2 23l14 7 14-7M2 16l14 7 14-7M2 9l14 7 14-7-14-7Z"
+          stroke="currentColor"
+          stroke-width="2.4"
+        />
+      </svg>
+      <b>Three.js studies</b><span class="number">06 / 07</span>
+      <a href="https://github.com/jrodthewiz/three-shader-audit"
+        >View source ↗</a
+      >
+    </header>
+    <main>
+      <section class="stage" aria-label="3D viewport">
+        <canvas aria-label="Shader Audit interactive scene"></canvas>
+        <div id="overlay"></div>
+        <div class="lead">
+          <h1>Shader Audit</h1>
+          <p>Find what separates two shader programs.</p>
+        </div>
+        <div class="foot">
+          <span id="metric">Loading scene…</span
+          ><button id="view" title="Restore camera position">
+            ↺ &nbsp;View
+          </button>
+        </div>
+      </section>
+      <aside>
+        <div class="bar">
+          <strong>Performance</strong><button id="reset">Reset</button>
+        </div>
+        <p class="hint">
+          Split the cache keys or add a feature and inspect the result.
+        </p>
+        <div id="controls"></div>
+        <div class="readout">
+          <small>Live readout</small>
+          <div id="data"></div>
+        </div>
+        <p class="help">Drag to orbit · Scroll or pinch to zoom</p>
+      </aside>
+    </main>
+    <script type="module">
+      import('./demo.js').catch((e) => {
+        document.querySelector('#metric').textContent =
+          'Check WebGL 2 and your connection. Reload to retry.'
+        console.error(e)
+      })
+    </script>
+  </body>
+</html>
